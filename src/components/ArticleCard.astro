@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getArticleUrl, getCategoriaSlugFromPost } from '../lib/blog';
+interface Props { artigo: CollectionEntry<'artigos'>; variant?: 'standard' | 'featured' | 'compact'; index?: number; }
+const { artigo, variant='standard', index=1 } = Astro.props;
+const categorySlug = getCategoriaSlugFromPost(artigo);
+const date = artigo.data.pubDate.toLocaleDateString('pt-BR', {day: '2-digit', month: 'short', year:'numeric', timeZone:'UTC'});
+const label = String(index).padStart(2,'0');
+const isPHP2Shell = artigo.id.toLowerCase().includes('php2shell') || artigo.data.title.toLowerCase().includes('php2shell');
+const featuredImage = isPHP2Shell ? '/images/php2shell-card.webp' : '/images/neon-noir-city.webp';
+const featuredAlt = isPHP2Shell
+  ? 'Arte cyberpunk de uma cidade sob lua vermelha com um filósofo holográfico'
+  : 'Megacidade futurista iluminada por néons';
+---
+<article class:list={['article-card', `article-card--${variant}`]}>
+  <div class="article-card__content">
+    <div class="article-card__eyebrow">
+    <span class="article-card__index">{label} /</span>
+    <span class={`category-color category-color--${categorySlug}`}>{artigo.data.category}</span>
+    <time datetime={artigo.data.pubDate.toISOString()}>{date}</time>
+  </div>
+  <h3><a href={getArticleUrl(artigo)}>{artigo.data.title}</a></h3>
+  <p>{artigo.data.description}</p>
+  {variant !== 'compact' && artigo.data.tags.length > 0 && (
+    <div class="tag-list">{artigo.data.tags.slice(0, 3).map(tag => <span>#{tag}</span>)}</div>
+  )}
+  <a class="article-card__more" href={getArticleUrl(artigo)} aria-label={`Ler: ${artigo.data.title}`}>LER MATÉRIA <span aria-hidden="true">↗</span></a>
+  </div>
+  {variant === 'featured' && (
+    <a class="article-card__media" href={getArticleUrl(artigo)} aria-label={`Abrir matéria: ${artigo.data.title}`}>
+      <img src={featuredImage} alt={featuredAlt} width="900" height="1086" loading="lazy" decoding="async" />
+      <span class="article-card__media-index" aria-hidden="true">EDIÇÃO / {label}</span>
+    </a>
+  )}
+</article>

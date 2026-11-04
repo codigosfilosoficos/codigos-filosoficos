@@ -1,0 +1,45 @@
+---
+import '../styles/neon-noir.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  pageType?: 'website' | 'article';
+}
+const {
+  title = 'Códigos Filosóficos — Reflexão crítica na era digital',
+  description = 'Filosofia, inteligência artificial, defesa cibernética, tecnologia e soberania digital.',
+  image = '/images/neon-noir-city.webp',
+  pageType = 'website',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://codigosfilosoficos.blog');
+const absoluteImage = new URL(image, canonical).toString();
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05080e" />
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content="Códigos Filosóficos" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={pageType} />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta property="og:image" content={absoluteImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonical.toString()} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <SiteHeader />
+    <main id="conteudo"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

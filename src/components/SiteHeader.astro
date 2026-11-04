@@ -1,0 +1,34 @@
+---
+const navItems = [
+  { label: 'Manifesto', url: '/#manifesto' },
+  { label: 'Artigos', url: '/artigos/' },
+  { label: 'Defesa Cibernética', url: '/defesa-cibernetica/' },
+  { label: 'Inteligência Artificial', url: '/inteligencia-artificial/' },
+];
+---
+<div class="signal-strip" aria-hidden="true">
+  <div class="container signal-strip__inner">
+    <span><span class="signal-dot"></span> CANAL INDEPENDENTE / ONLINE</span>
+    <span class="signal-strip__right">PENSAMENTO CRÍTICO · CÓDIGO · FUTURO</span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-brand" href="/" aria-label="Códigos Filosóficos — página inicial">
+      <span class="site-brand__glyph" aria-hidden="true"><span>[</span>Φ<span>]</span></span>
+      <span class="site-brand__wordmark">CÓDIGOS <b>FILOSÓFICOS</b><small>REFLEXÃO CRÍTICA NA ERA DIGITAL</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      {navItems.map(({label,url}) => <a href={url}>{label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a class="header-archive" href="/artigos/">EXPLORAR ARQUIVO <span aria-hidden="true">↗</span></a>
+      <details class="mobile-menu">
+        <summary aria-label="Abrir menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="Navegação móvel">
+          {navItems.map(({label,url}) => <a href={url}>{label} ↗</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
