@@ -15,8 +15,6 @@ draft: false
 featured: false
 ---
 
-# PHP2Shell: quando uma falha no PHP derruba a segurança da aplicação
-
 *Anatomia de uma Vulnerabilidade #01 — O que duas CVEs críticas revelam sobre memória, infraestrutura e a segurança invisível por trás de um site.*
 
 Imagine uma página web que praticamente não faz nada: recebe uma requisição e devolve uma mensagem simples. Sem login, sem banco de dados, sem funcionalidade de upload criada pelo desenvolvedor. À primeira vista, sua superfície de ataque parece mínima.
@@ -133,14 +131,18 @@ O PHP2Shell é uma boa lembrança de que segurança não é uma propriedade isol
 
 ### Fontes e leituras complementares
 
-1. **PHP Security Advisory — CVE-2026-109618 (RCE via OOM corruption)**: https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w
-2. **PHP Security Advisory — CVE-2026-109619 (RCE via stale global state)**: https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp
-3. **Wiz Research — PHP2Shell: AI uncovers critical RCE vulnerabilities**: https://www.wiz.io/blog/php2shell-php-rce
-4. **PHP Manual — Session Upload Progress**: https://www.php.net/manual/pt_BR/session.upload-progress.php
-5. **MITRE — CWE-416: Use After Free**: https://cwe.mitre.org/data/definitions/416.html
-6. **MITRE — CWE-824: Access of Uninitialized Pointer**: https://cwe.mitre.org/data/definitions/824.html
-7. **Calif Research — PHP2Shell: A tale of two PHP remote vulnerabilities**: https://calif.io/php2shell/
-8. **PHP — Aviso de segurança de outubro de 2026 e versões corrigidas**: https://www.php.net/archive/2026.php#2026-10-21-5
-9. **The PHP Foundation — Today's PHP Security Release**: https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/
+1. **PHP Security Advisory — CVE-2026-109618 (RCE via OOM corruption)** — [Consultar referência ↗](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w)
+2. **PHP Security Advisory — CVE-2026-109619 (RCE via stale global state)** — [Consultar referência ↗](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp)
+3. **Wiz Research — PHP2Shell: AI uncovers critical RCE vulnerabilities** — [Consultar referência ↗](https://www.wiz.io/blog/php2shell-php-rce)
+4. **PHP Manual — Session Upload Progress** — [Consultar referência ↗](https://www.php.net/manual/pt_BR/session.upload-progress.php)
+5. **MITRE — CWE-416: Use After Free** — [Consultar referência ↗](https://cwe.mitre.org/data/definitions/416.html)
+6. **MITRE — CWE-824: Access of Uninitialized Pointer** — [Consultar referência ↗](https://cwe.mitre.org/data/definitions/824.html)
+7. **Calif Research — PHP2Shell: A tale of two PHP remote vulnerabilities** — [Consultar referência ↗](https://calif.io/php2shell/)
+8. **PHP — Aviso de segurança de outubro de 2026 e versões corrigidas** — [Consultar referência ↗](https://www.php.net/archive/2026.php#2026-10-21-5)
+9. **The PHP Foundation — Today's PHP Security Release** — [Consultar referência ↗](https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/)
 
-*Nota editorial: a seção de laboratório relata observações pessoais em ambiente autorizado sem publicar respostas ou soluções de conteúdo ativo do TryHackMe.*
+---
+
+**NOTA EDITORIAL**
+
+*As observações apresentadas na seção de laboratório foram realizadas em ambiente educacional autorizado. Este artigo não divulga flags, respostas ou soluções de desafios ativos do TryHackMe.*
