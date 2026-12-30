@@ -47,7 +47,7 @@ Para resolver, ela passou a perguntar também por um nome sorteado, que ninguém
 
 Ela não teria evitado o caso da C&M. Segundo a polícia, um funcionário vendeu o próprio acesso, e isso não aparece em base pública nenhuma. Ela também não olha processo, protesto nem dívida. Serve para saber o que perguntar antes de assinar o contrato.
 
-E boa parte do código eu fiz com ajuda de IA. Os testes também. Nenhum deles pegou esses dois erros, que só apareceram quando rodei em site de verdade.
+Os testes não pegaram nenhum desses dois erros. Eles só apareceram quando rodei em site de verdade.
 
 ## Se quiser testar
 
